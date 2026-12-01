@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2026-11-30] — Security: Next.js 14.2.21 → 15.5.29
+
+### Changed
+- `next.config.mjs`: `experimental.serverComponentsExternalPackages` renamed to the Next 15 top-level `serverExternalPackages` (still keeps `better-sqlite3` out of the server bundle).
+- Dynamic API route handlers now `await` their `params` (Next 15 made route `params` a Promise): `src/app/api/admin/backups/[id]`, `src/app/api/products/[id]/health`, `.../health/export`, `.../health/weights`, `.../rollback`, `src/app/api/tasks/[id]/activities`, `.../deliverables`, `.../subagent`. Request/response shapes are unchanged.
+- `tsconfig.json`: `next build` adds `target: ES2017` and reformats the file (Next 15 default).
+
+### Security
+- Bumped `next` and `eslint-config-next` 14.2.21 → 15.5.29. Fixes CVE-2025-29927 (middleware authorization bypass via `x-middleware-subrequest` — this app gates `/api/*` with `src/middleware.ts`), GHSA-2464-fhr4-w9xw (unauthenticated RCE in the Image Optimization API via SVG), CVE-2026-75604 and the other Next.js advisories open against 14.x. 14.2.35 is the last 14.x release and is still affected; 15.5.28 is still affected by CVE-2026-119346/119347/119348, so 15.5.29 is the lowest fully patched release. React stays on 18 (supported by Next 15).
+- `sharp` (Next's optional image dependency) resolves to 0.35.6, clearing the sharp < 0.35.5 librsvg/libvips advisories (CVE-2026-114111 and siblings).
+
 ## [2.5.1] - 2026-04-29
 
 ### Added
